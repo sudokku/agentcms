@@ -145,17 +145,75 @@ Explicitly excluded from v0.1. (Per PROJECT.md §9 "Explicitly out of scope" and
 
 ## Traceability
 
-Filled in by `gsd-roadmapper` during roadmap creation.
-
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| (populated by roadmapper) | | |
+| INFRA-01 | Phase 1 | Pending |
+| INFRA-02 | Phase 1 | Pending |
+| INFRA-03 | Phase 1 | Pending |
+| INFRA-04 | Phase 1 | Pending |
+| INFRA-05 | Phase 1 | Pending |
+| INFRA-06 | Phase 1 | Pending |
+| DB-01 | Phase 1 | Pending |
+| DB-02 | Phase 1 | Pending |
+| DB-03 | Phase 1 | Pending |
+| DB-04 | Phase 1 | Pending |
+| DB-05 | Phase 1 | Pending |
+| SCHEMA-01 | Phase 2 | Pending |
+| SCHEMA-02 | Phase 2 | Pending |
+| SCHEMA-03 | Phase 2 | Pending |
+| SCHEMA-04 | Phase 2 | Pending |
+| SCHEMA-05 | Phase 2 | Pending |
+| SCHEMA-06 | Phase 2 | Pending |
+| SCHEMA-07 | Phase 2 | Pending |
+| SCHEMA-08 | Phase 2 | Pending |
+| SCHEMA-09 | Phase 2 | Pending |
+| SCHEMA-10 | Phase 2 | Pending |
+| SCHEMA-11 | Phase 2 | Pending |
+| ACTOR-01 | Phase 3 | Pending |
+| ACTOR-02 | Phase 3 | Pending |
+| ACTOR-03 | Phase 3 | Pending |
+| ACTOR-04 | Phase 3 | Pending |
+| ACTOR-05 | Phase 3 | Pending |
+| ACTOR-06 | Phase 3 | Pending |
+| ACTOR-07 | Phase 3 | Pending |
+| ACTOR-08 | Phase 3 | Pending |
+| AUDIT-01 | Phase 4 | Pending |
+| AUDIT-02 | Phase 4 | Pending |
+| AUDIT-03 | Phase 4 | Pending |
+| AUDIT-04 | Phase 4 | Pending |
+| MCP-01 | Phase 5 | Pending |
+| MCP-02 | Phase 5 | Pending |
+| MCP-03 | Phase 5 | Pending |
+| MCP-04 | Phase 5 | Pending |
+| MCP-05 | Phase 5 | Pending |
+| MCP-06 | Phase 5 | Pending |
+| MCP-07 | Phase 5 | Pending |
+| MCP-08 | Phase 5 | Pending |
+| ADMIN-01 | Phase 6 | Pending |
+| ADMIN-02 | Phase 6 | Pending |
+| ADMIN-03 | Phase 6 | Pending |
+| ADMIN-04 | Phase 6 | Pending |
+| ADMIN-05 | Phase 6 | Pending |
+| ADMIN-06 | Phase 6 | Pending |
+| PUBLIC-01 | Phase 7 | Pending |
+| PUBLIC-02 | Phase 7 | Pending |
+| PUBLIC-03 | Phase 7 | Pending |
+| PUBLIC-04 | Phase 7 | Pending |
+| PUBLIC-05 | Phase 7 | Pending |
+| PUBLIC-06 | Phase 7 | Pending |
+| E2E-01 | Phase 8 | Pending |
+| E2E-02 | Phase 8 | Pending |
+| E2E-03 | Phase 8 | Pending |
+| E2E-04 | Phase 8 | Pending |
+| E2E-05 | Phase 8 | Pending |
+| E2E-06 | Phase 8 | Pending |
+| E2E-07 | Phase 8 | Pending |
 
 **Coverage:**
 - v1 requirements: 47 total
-- Mapped to phases: 0 (pending roadmap)
-- Unmapped: 47 ⚠️ (will be 0 once roadmap is generated)
+- Mapped to phases: 47 (100%)
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-05-08*
-*Last updated: 2026-05-08 after initial definition*
+*Last updated: 2026-05-08 — traceability populated by gsd-roadmapper*
