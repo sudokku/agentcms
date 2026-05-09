@@ -25,11 +25,18 @@ tasks:
       - golangci-lint run
 
   test:
-    desc: "Run full test suite (unit + smoke)"
+    desc: "Run full test suite (unit + integration + smoke)"
     cmds:
       - go test -race -count=1 ./...
+      - go test -tags integration -count=1 ./tests/...
       - bash scripts/smoke-db.sh
       - bash scripts/smoke-migrate.sh
+      - bash scripts/smoke-healthz.sh
+
+  test:dev:
+    desc: "End-to-end dev-loop smoke (boots overmind + curls hello). Manual mode — slow."
+    cmds:
+      - bash scripts/smoke-dev.sh
 
   test:short:
     desc: "Quick unit tests only"
