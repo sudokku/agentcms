@@ -10,15 +10,15 @@
 ### Infrastructure (INFRA)
 
 - [ ] **INFRA-01**: Single-binary `agentcms` builds and runs locally with `task dev` (Echo + templ + tailwind hot-reload)
-- [ ] **INFRA-02**: Postgres runs locally via `docker-compose up` with persistent volume
+- [x] **INFRA-02**: Postgres runs locally via `docker-compose up` with persistent volume
 - [x] **INFRA-03**: All secrets and DB credentials sourced from environment variables; `.env.example` documents the full set
-- [ ] **INFRA-04**: golang-migrate baseline applied; `task migrate up` and `task migrate down` work
+- [x] **INFRA-04**: golang-migrate baseline applied; `task migrate up` and `task migrate down` work
 - [x] **INFRA-05**: `task sqlc`, `task templ`, `task lint`, `task test` succeed on a fresh checkout
 - [x] **INFRA-06**: `.mcp.json` ships with Context7, gopls, and godoc-mcp configured for the dev loop
 
 ### Database & Data Access (DB)
 
-- [ ] **DB-01**: Postgres tables created via migrations: `actors`, `content_types`, `content`, `schema_definitions`, `capabilities`, `sponsorships`, `audit_log`
+- [x] **DB-01**: Postgres tables created via migrations: `actors`, `content_types`, `content`, `schema_definitions`, `capabilities`, `sponsorships`, `audit_log`
 - [ ] **DB-02**: `audit_log` is partitioned by month and append-only (no UPDATE/DELETE grants from app role)
 - [ ] **DB-03**: Row-level security policies enforce capability checks at the DB layer for `content` and `audit_log`
 - [ ] **DB-04**: All DB access in handlers goes through generated sqlc functions (no ad-hoc `db.Exec`/`db.Query`)
@@ -148,12 +148,12 @@ Explicitly excluded from v0.1. (Per PROJECT.md §9 "Explicitly out of scope" and
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | INFRA-01 | Phase 1 | Pending |
-| INFRA-02 | Phase 1 | Pending |
+| INFRA-02 | Phase 1 | Complete |
 | INFRA-03 | Phase 1 | Pending |
-| INFRA-04 | Phase 1 | Pending |
+| INFRA-04 | Phase 1 | Complete |
 | INFRA-05 | Phase 1 | Pending |
 | INFRA-06 | Phase 1 | Pending |
-| DB-01 | Phase 1 | Pending |
+| DB-01 | Phase 1 | Complete |
 | DB-02 | Phase 1 | Pending |
 | DB-03 | Phase 1 | Pending |
 | DB-04 | Phase 1 | Pending |
