@@ -1,0 +1,22 @@
+# Local env (CLAUDE.md hard rule #1 — never commit secrets)
+.env
+.env.local
+
+# Build artifacts
+tmp/
+*.test
+*.out
+coverage.out
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+
+# NOTE: internal/db/generated/ is intentionally NOT ignored — sqlc output is
+# committed so PRs surface generator behavior changes (RESEARCH §Open Q1).
+# NOTE: internal/web/static/app.css is intentionally NOT ignored — committed
+# for reproducible builds; regenerated via `task gen`.
