@@ -16,7 +16,7 @@ type mcpFile struct {
 func TestMcpJsonShape(t *testing.T) {
 	repoRoot := findRepoRoot(t)
 	path := filepath.Join(repoRoot, ".mcp.json")
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) //nolint:gosec // test reads repo-rooted .mcp.json
 	if err != nil {
 		t.Fatalf("read %s: %v", path, err)
 	}

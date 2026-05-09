@@ -28,7 +28,7 @@ func TestEnvExampleCovers(t *testing.T) {
 		if info.IsDir() || !strings.HasSuffix(path, ".go") || strings.HasSuffix(path, "_test.go") {
 			return nil
 		}
-		data, err := os.ReadFile(path)
+		data, err := os.ReadFile(path) //nolint:gosec // test walks repo-rooted internal/ tree
 		if err != nil {
 			return err
 		}
@@ -54,11 +54,11 @@ func TestEnvExampleCovers(t *testing.T) {
 
 func loadEnvExampleKeys(t *testing.T, path string) map[string]struct{} {
 	t.Helper()
-	f, err := os.Open(path)
+	f, err := os.Open(path) //nolint:gosec // test reads repo-rooted .env.example
 	if err != nil {
 		t.Fatalf("open %s: %v", path, err)
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	keys := map[string]struct{}{}
 	s := bufio.NewScanner(f)
 	for s.Scan() {
