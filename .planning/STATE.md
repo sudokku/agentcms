@@ -1,6 +1,6 @@
 # Project State: agentcms
 
-**Last updated:** 2026-05-09 (post Plan 01-03)
+**Last updated:** 2026-05-09 (post Plan 01-04)
 
 ## Project Reference
 
@@ -17,9 +17,9 @@
 ## Current Position
 
 **Phase:** 1 — Foundation (in progress)
-**Plan:** 01-04 (next) — Go skeleton (sqlc, pgx, env loader, Tailwind/DaisyUI, hello templ, Echo)
-**Status:** Plan 01-03 complete; migrations 0004-0006 committed (audit_log partitioned, RLS scaffold, grants/REVOKE)
-**Progress:** 0/8 phases complete (3/5 plans complete in Phase 1)
+**Plan:** 01-05 (next) — Validation harness (unit tests, integration test, smoke scripts)
+**Status:** Plan 01-04 complete; Go skeleton landed (sqlc.yaml + dbgen, pgx pool with documented Phase-3 SET LOCAL pattern, env loader, Tailwind/DaisyUI hello page, Echo bootstrap with /healthz). `go build ./cmd/agentcms` produces a working binary; golangci-lint passes; templ + sqlc regenerate cleanly.
+**Progress:** 0/8 phases complete (4/5 plans complete in Phase 1)
 
 ```
 [--------] 0/8 phases
@@ -35,8 +35,9 @@
 | Mapped to phases | 47 (100%) |
 | Phases | 8 |
 | Phases complete | 0 |
-| Plans complete | 3 |
+| Plans complete | 4 |
 | Plan 01-03 duration | 88s (3 tasks, 6 files) |
+| Plan 01-04 duration | 1500s (4 tasks, 19 files) |
 
 ## Accumulated Context
 
@@ -52,6 +53,13 @@
 - **RLS scaffolds (Plan 01-03):** ENABLE + FORCE on content + audit_log; 5 scaffold policies reference current_setting('app.actor_id', true); Phase 3 must replace USING/WITH CHECK with capability-table EXISTS lookups
 - **audit_log append-only (Plan 01-03):** REVOKE UPDATE/DELETE/TRUNCATE on parent + all 4 partitions via DO loop; ALTER DEFAULT PRIVILEGES locks future tables (Pitfall 4 mitigation for Phase 4 partition rollover)
 - **Phase 3 connection pattern (handoff from Plan 01-03):** MUST use SET LOCAL app.actor_id inside an explicit transaction; bare SET leaks across pgxpool checkouts (Pitfall 3)
+- **sqlc config locked (Plan 01-04):** v2 with `sql_package: pgx/v5`, `package: dbgen`, `out: internal/db/generated`; emit_pointers_for_null_types + emit_interface
+- **pgx pool defaults locked (Plan 01-04):** MaxConns=20, MinConns=2, MaxConnLifetime=30m, MaxConnIdleTime=5m, RuntimeParams.statement_timeout=10000ms; Phase-3 SET LOCAL pattern documented in `internal/db/pool.go` package doc comment
+- **Echo middleware order locked (Plan 01-04):** `Recover -> RequestID -> Secure -> RequestLogger(slog JSON)`
+- **/healthz contract locked (Plan 01-04):** `pool.Ping` wrapped in `context.WithTimeout(2s)`; 200 `{"status":"ok","db":"ok"}` or 503 `{"status":"degraded","db":"unreachable"}` (D-15 sole sqlc-bypass exception)
+- **Hello page locked (Plan 01-04):** `internal/web/layouts/base.templ` + `internal/web/pages/hello.templ`; UI-SPEC copy + single accent (`btn btn-primary` on /healthz CTA); base.templ ships the `<body>` tag templ proxy needs
+- **Tailwind 4 CSS-first (Plan 01-04):** `internal/web/styles/input.css` is two lines (`@import "tailwindcss"; @plugin "daisyui";`); built one-shot via `tailwindcss-extra` (DaisyUI bundled — Pitfall 2)
+- **echo/v4 v4.15.2 only (Plan 01-04):** no `echo/v5` or `labstack/echox` anywhere in go.mod/go.sum/source (Pitfall 5)
 - **Stack:** Go + Echo + templ + HTMX + Alpine.js + Tailwind/DaisyUI + Postgres + pgx + sqlc + golang-migrate + River + MCP Go SDK (per PROJECT.md §7)
 - **MCP transport (v0.1):** stdio only; HTTP transport deferred to v0.2 (per PROJECT.md §11)
 - **Schema definition format:** to be resolved during Phase 2 (PROJECT.md §11 open question — JSON Schema with extensions vs. Go-typed DSL)
@@ -69,7 +77,6 @@
 - Secrets only via environment variables; never log secrets, API keys, or prompts
 
 ### Open Todos
-- Plan 01-04: Go skeleton (sqlc, pgx, env loader, Tailwind/DaisyUI, hello templ, Echo)
 - Plan 01-05: Validation harness (unit, integration, smoke scripts)
 
 ### Blockers
@@ -84,8 +91,8 @@
 
 ## Session Continuity
 
-**Last action:** Plan 01-03 executed — migrations 0004 (audit_log partitioned), 0005 (RLS scaffold policies on content + audit_log), 0006 (grants matrix with audit_log REVOKE UPDATE/DELETE/TRUNCATE + ALTER DEFAULT PRIVILEGES) committed (3 task commits: ba19ab2, 8713470, 795b853). All 7 baseline tables defined; RLS enabled+forced; agentcms_app grant matrix locked.
-**Next action:** Execute Plan 01-04 (Go skeleton: sqlc, pgx pool, env loader, Tailwind/DaisyUI, hello templ, Echo bootstrap).
+**Last action:** Plan 01-04 executed — Go skeleton: sqlc.yaml + dbgen package, pgx pool wrapper with Phase-3 SET LOCAL doc comment, stdlib env loader, Tailwind 4 + DaisyUI 5 hello page, Echo bootstrap with `/` (DaisyUI page) and `/healthz` (pool.Ping with 2s deadline). 4 task commits: a981ee0, b251abf, 8bf0722, 5064d61. `go build ./cmd/agentcms` passes; golangci-lint passes (0 issues); templ + sqlc regenerate cleanly.
+**Next action:** Execute Plan 01-05 (validation harness: env-coverage test, mcp_json shape test, pool config test, grep-sqlc-only test, integration migration test, smoke scripts for dev/db/migrate).
 
 **Files of record:**
 - `.planning/PROJECT.md`
