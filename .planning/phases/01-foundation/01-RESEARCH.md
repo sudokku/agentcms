@@ -733,28 +733,29 @@ The planner MUST verify each plan satisfies:
 
 **If A2 is wrong:** Adjust `.mcp.json` to use the Go-binary form. Easy fix.
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Should `internal/db/generated/` be gitignored or committed?**
    - What we know: D-12 says regen is manual; PROJECT.md §12 is "TBD".
    - What's unclear: which gives better PR review experience.
-   - Recommendation: **commit it** — generated code in PRs surfaces sqlc behavior changes early. Add `// Code generated…` header check to lint.
+   - RESOLVED: **commit `internal/db/generated/`** — generated code in PRs surfaces sqlc behavior changes early. Add `// Code generated…` header check to lint. (Locked in Plan 01 .gitignore + Plan 04 sqlc.yaml.)
 
 2. **Tailwind: `tailwindcss-extra` (single binary) vs Node + DaisyUI plugin?**
    - What we know: Both work. `tailwindcss-extra` is simpler for non-JS developers; Node version is the upstream-supported path.
    - What's unclear: whether the team wants Node in dev dependencies long-term (Phase 6 admin UI may want it for HTMX assets).
-   - Recommendation: **`tailwindcss-extra`** for Phase 1. Node is on the host already so swap is cheap if needed.
+   - RESOLVED: **`tailwindcss-extra`** (bundled DaisyUI binary) for Phase 1. Node is on the host already so swap is cheap if needed. (Locked in Plan 01 Procfile + Plan 04 input.css.)
 
 3. **godoc-mcp invocation form** — see Assumption A2.
+   - RESOLVED: invoke godoc-mcp via `go run github.com/yikakia/godoc-mcp-server@latest` (Assumption A2 — verify at execution; low-risk fallback documented). Locked in Plan 01 .mcp.json.
 
 4. **Echo middleware order for Phase 1**
    - What we know: Recover, RequestLogger, Static. Phase 3 will add session, Phase 4 will add audit.
    - What's unclear: whether to also add `middleware.Secure()`, `middleware.CORS()`, `middleware.RequestID()` now.
-   - Recommendation: add `RequestID()` and `Secure()` (default headers are safe, no breakage). CORS deferred — no cross-origin in v0.1.
+   - RESOLVED: **Recover, RequestID, RequestLogger, Secure** (skip CORS in Phase 1 — no cross-origin in v0.1). Locked in Plan 04 cmd/agentcms/main.go.
 
 5. **Test DB strategy: testcontainers vs docker-compose-shared**
    - What we know: testcontainers-go is the modern pattern but adds ~3s per integration test for container start; docker-compose shared is faster but requires the dev DB up.
-   - Recommendation: **shared docker-compose** in Phase 1 (simpler); reconsider in Phase 4 once tests grow.
+   - RESOLVED: **shared docker-compose Postgres for tests** in Phase 1 (simpler); testcontainers deferred — reconsider in Phase 4 once tests grow.
 
 ## Sources
 
