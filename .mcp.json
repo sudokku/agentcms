@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"],
+      "env": { "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}" }
+    },
+    "gopls": {
+      "type": "sse",
+      "url": "http://localhost:8092/sse"
+    },
+    "godoc-mcp": {
+      "command": "go",
+      "args": ["run", "github.com/yikakia/godoc-mcp-server@latest"]
+    }
+  }
+}

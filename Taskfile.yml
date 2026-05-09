@@ -1,0 +1,77 @@
+version: '3'
+
+# agentcms Taskfile — locked task names per CONTEXT D-11.
+# Run `task --list` to see all tasks.
+
+tasks:
+  dev:
+    desc: "Start dev loop (templ + air + tailwind + gopls under overmind)"
+    cmds:
+      - overmind start -f Procfile
+
+  sqlc:
+    desc: "Regenerate sqlc query bindings (run after editing internal/db/queries/*.sql)"
+    cmds:
+      - sqlc generate
+
+  templ:
+    desc: "Regenerate templ Go files one-shot (dev mode handles this via watcher)"
+    cmds:
+      - templ generate
+
+  lint:
+    desc: "Run strict golangci-lint config"
+    cmds:
+      - golangci-lint run
+
+  test:
+    desc: "Run full test suite (unit + smoke)"
+    cmds:
+      - go test -race -count=1 ./...
+      - bash scripts/smoke-db.sh
+      - bash scripts/smoke-migrate.sh
+
+  test:short:
+    desc: "Quick unit tests only"
+    cmds:
+      - go test -short ./...
+
+  migrate:up:
+    desc: "Apply all pending migrations"
+    cmds:
+      - migrate -database "$DATABASE_URL" -path internal/db/migrations up
+
+  migrate:down:
+    desc: "Roll back one migration"
+    cmds:
+      - migrate -database "$DATABASE_URL" -path internal/db/migrations down 1
+
+  db:reset:
+    desc: "Drop DB volume, recreate, re-migrate"
+    cmds:
+      - docker-compose down -v
+      - docker-compose up -d postgres
+      - sleep 2
+      - task migrate:up
+
+  gen:
+    desc: "Regenerate sqlc + templ"
+    cmds:
+      - task: sqlc
+      - task: templ
+
+  bootstrap:
+    desc: "Phase 3 placeholder — bootstraps the admin user"
+    cmds:
+      - echo 'bootstrap CLI is implemented in Phase 3 (ACTOR-01)'
+
+  tools:install:
+    desc: "Install dev tools to GOBIN (one-time)"
+    cmds:
+      - go install github.com/a-h/templ/cmd/templ@latest
+      - go install github.com/air-verse/air@latest
+      - go install github.com/sqlc-dev/sqlc/cmd/sqlc@latest
+      - go install -tags 'postgres' github.com/golang-migrate/migrate/v4/cmd/migrate@latest
+      - go install github.com/DarthSim/overmind/v2@latest
+      - go install golang.org/x/tools/gopls@latest
+      - go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest

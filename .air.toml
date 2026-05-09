@@ -1,0 +1,14 @@
+root = "."
+tmp_dir = "tmp"
+
+[build]
+  cmd = "go build -o ./tmp/bin/agentcms ./cmd/agentcms"
+  bin = "./tmp/bin/agentcms"
+  delay = 100
+  include_ext = ["go"]
+  exclude_dir = ["tmp", "internal/db/generated", "internal/web/static", "node_modules", "vendor", ".git", "scripts", "tests"]
+  exclude_regex = [".*_templ\\.go$", ".*_test\\.go$"]
+  stop_on_error = false
+
+[misc]
+  clean_on_exit = true
