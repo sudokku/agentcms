@@ -1,6 +1,6 @@
 # Project State: agentcms
 
-**Last updated:** 2026-05-08
+**Last updated:** 2026-05-09
 
 ## Project Reference
 
@@ -16,10 +16,10 @@
 
 ## Current Position
 
-**Phase:** 1 — Foundation (not started)
-**Plan:** None yet (awaiting `/gsd-plan-phase 1`)
-**Status:** Roadmap approved, ready to plan Phase 1
-**Progress:** 0/8 phases complete
+**Phase:** 1 — Foundation (in progress)
+**Plan:** 01-02 (next) — docker-compose Postgres 17 + migrations 0000-0003
+**Status:** Plan 01-01 complete; project skeleton + dev-loop manifests committed
+**Progress:** 0/8 phases complete (1/5 plans complete in Phase 1)
 
 ```
 [--------] 0/8 phases
@@ -35,11 +35,13 @@
 | Mapped to phases | 47 (100%) |
 | Phases | 8 |
 | Phases complete | 0 |
-| Plans complete | 0 |
+| Plans complete | 1 |
 
 ## Accumulated Context
 
 ### Key Decisions
+- **Module path locked (Plan 01-01):** `github.com/radulin4a/agentcms`; Go 1.26.1 toolchain
+- **godoc-mcp invocation (Plan 01-01):** `go run github.com/yikakia/godoc-mcp-server@latest` (no npx form upstream — Assumption A2 resolved)
 - **Stack:** Go + Echo + templ + HTMX + Alpine.js + Tailwind/DaisyUI + Postgres + pgx + sqlc + golang-migrate + River + MCP Go SDK (per PROJECT.md §7)
 - **MCP transport (v0.1):** stdio only; HTTP transport deferred to v0.2 (per PROJECT.md §11)
 - **Schema definition format:** to be resolved during Phase 2 (PROJECT.md §11 open question — JSON Schema with extensions vs. Go-typed DSL)
@@ -57,7 +59,10 @@
 - Secrets only via environment variables; never log secrets, API keys, or prompts
 
 ### Open Todos
-- (none — roadmap creation complete; awaiting Phase 1 planning)
+- Plan 01-02: docker-compose Postgres 17 + baseline migrations 0000-0003
+- Plan 01-03: Migrations 0004-0006 (audit_log partitioned, RLS, grants/REVOKE)
+- Plan 01-04: Go skeleton (sqlc, pgx, env loader, Tailwind/DaisyUI, hello templ, Echo)
+- Plan 01-05: Validation harness (unit, integration, smoke scripts)
 
 ### Blockers
 - (none)
@@ -71,8 +76,8 @@
 
 ## Session Continuity
 
-**Last action:** Roadmap created and approved.
-**Next action:** Run `/gsd-plan-phase 1` to plan Phase 1 (Foundation).
+**Last action:** Plan 01-01 executed — project skeleton, Taskfile, Procfile, .air.toml, .mcp.json, .golangci.yml, .env.example, .gitignore committed (3 task commits: 8af4199, a8f05a2, 4c4187d).
+**Next action:** Execute Plan 01-02 (docker-compose Postgres 17 + migrations 0000-0003).
 
 **Files of record:**
 - `.planning/PROJECT.md`

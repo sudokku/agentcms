@@ -11,10 +11,10 @@
 
 - [ ] **INFRA-01**: Single-binary `agentcms` builds and runs locally with `task dev` (Echo + templ + tailwind hot-reload)
 - [ ] **INFRA-02**: Postgres runs locally via `docker-compose up` with persistent volume
-- [ ] **INFRA-03**: All secrets and DB credentials sourced from environment variables; `.env.example` documents the full set
+- [x] **INFRA-03**: All secrets and DB credentials sourced from environment variables; `.env.example` documents the full set
 - [ ] **INFRA-04**: golang-migrate baseline applied; `task migrate up` and `task migrate down` work
-- [ ] **INFRA-05**: `task sqlc`, `task templ`, `task lint`, `task test` succeed on a fresh checkout
-- [ ] **INFRA-06**: `.mcp.json` ships with Context7, gopls, and godoc-mcp configured for the dev loop
+- [x] **INFRA-05**: `task sqlc`, `task templ`, `task lint`, `task test` succeed on a fresh checkout
+- [x] **INFRA-06**: `.mcp.json` ships with Context7, gopls, and godoc-mcp configured for the dev loop
 
 ### Database & Data Access (DB)
 
