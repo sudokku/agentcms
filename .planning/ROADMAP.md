@@ -37,7 +37,7 @@
 **Plans**: 5 plans
   - [x] 01-01-PLAN.md — Tooling, dev-loop manifests, lint/secrets scaffolding (go.mod, Taskfile, Procfile, .air.toml, .mcp.json, .golangci.yml, .gitignore, .env.example) [Wave 1]
   - [x] 01-02-PLAN.md — docker-compose Postgres 17 + migrations 0000-0003 (app role + 6 baseline tables) [Wave 1]
-  - [ ] 01-03-PLAN.md — Migrations 0004-0006 (audit_log partitioned, RLS scaffold, grants/REVOKE) [Wave 2]
+  - [x] 01-03-PLAN.md — Migrations 0004-0006 (audit_log partitioned, RLS scaffold, grants/REVOKE) [Wave 2]
   - [ ] 01-04-PLAN.md — Go skeleton: sqlc, pgx pool, env loader, Tailwind/DaisyUI, hello templ, Echo bootstrap [Wave 3]
   - [ ] 01-05-PLAN.md — Validation harness: unit tests, integration test, smoke scripts [Wave 4]
 
@@ -154,7 +154,7 @@
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 2/5 | In progress | - |
+| 1. Foundation | 3/5 | In progress | - |
 | 2. Schema Engine & Generators | 0/? | Not started | - |
 | 3. Actors, Auth & Capabilities | 0/? | Not started | - |
 | 4. Audit Log | 0/? | Not started | - |

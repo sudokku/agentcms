@@ -1,6 +1,6 @@
 # Project State: agentcms
 
-**Last updated:** 2026-05-09 (post Plan 01-02)
+**Last updated:** 2026-05-09 (post Plan 01-03)
 
 ## Project Reference
 
@@ -17,9 +17,9 @@
 ## Current Position
 
 **Phase:** 1 — Foundation (in progress)
-**Plan:** 01-03 (next) — migrations 0004-0006 (audit_log partitioned, RLS, grants/REVOKE)
-**Status:** Plan 01-02 complete; docker-compose + 4 migration pairs committed
-**Progress:** 0/8 phases complete (2/5 plans complete in Phase 1)
+**Plan:** 01-04 (next) — Go skeleton (sqlc, pgx, env loader, Tailwind/DaisyUI, hello templ, Echo)
+**Status:** Plan 01-03 complete; migrations 0004-0006 committed (audit_log partitioned, RLS scaffold, grants/REVOKE)
+**Progress:** 0/8 phases complete (3/5 plans complete in Phase 1)
 
 ```
 [--------] 0/8 phases
@@ -35,7 +35,8 @@
 | Mapped to phases | 47 (100%) |
 | Phases | 8 |
 | Phases complete | 0 |
-| Plans complete | 2 |
+| Plans complete | 3 |
+| Plan 01-03 duration | 88s (3 tasks, 6 files) |
 
 ## Accumulated Context
 
@@ -46,6 +47,11 @@
 - **Composite FK pattern (Plan 01-02):** `content_types(id, current_schema_version) → schema_definitions(content_type_id, version)` declared `DEFERRABLE INITIALLY DEFERRED` — Phase 2 inserts content_type + first schema_definition in one transaction
 - **Capabilities uniqueness (Plan 01-02):** TWO partial UNIQUE indexes (per-type vs global) instead of one ambiguous UNIQUE — handles NULL `content_type_id` semantics correctly
 - **agentcms_app role (Plan 01-02):** created with NO GRANTs at all; all GRANTs deferred to Plan 03's migration 0006 per D-06/D-10
+- **audit_log partitioning (Plan 01-03):** native Postgres declarative range partitioning on created_at; PK is composite (created_at, id); 4 monthly partitions pre-created in 0004; Phase 4 River cron owns ongoing rollover
+- **No FK from audit_log.actor_id to actors.id (Plan 01-03):** application-layer validation only; avoids partitioned-table FK complications
+- **RLS scaffolds (Plan 01-03):** ENABLE + FORCE on content + audit_log; 5 scaffold policies reference current_setting('app.actor_id', true); Phase 3 must replace USING/WITH CHECK with capability-table EXISTS lookups
+- **audit_log append-only (Plan 01-03):** REVOKE UPDATE/DELETE/TRUNCATE on parent + all 4 partitions via DO loop; ALTER DEFAULT PRIVILEGES locks future tables (Pitfall 4 mitigation for Phase 4 partition rollover)
+- **Phase 3 connection pattern (handoff from Plan 01-03):** MUST use SET LOCAL app.actor_id inside an explicit transaction; bare SET leaks across pgxpool checkouts (Pitfall 3)
 - **Stack:** Go + Echo + templ + HTMX + Alpine.js + Tailwind/DaisyUI + Postgres + pgx + sqlc + golang-migrate + River + MCP Go SDK (per PROJECT.md §7)
 - **MCP transport (v0.1):** stdio only; HTTP transport deferred to v0.2 (per PROJECT.md §11)
 - **Schema definition format:** to be resolved during Phase 2 (PROJECT.md §11 open question — JSON Schema with extensions vs. Go-typed DSL)
@@ -63,7 +69,6 @@
 - Secrets only via environment variables; never log secrets, API keys, or prompts
 
 ### Open Todos
-- Plan 01-03: Migrations 0004-0006 (audit_log partitioned, RLS, grants/REVOKE)
 - Plan 01-04: Go skeleton (sqlc, pgx, env loader, Tailwind/DaisyUI, hello templ, Echo)
 - Plan 01-05: Validation harness (unit, integration, smoke scripts)
 
@@ -79,8 +84,8 @@
 
 ## Session Continuity
 
-**Last action:** Plan 01-02 executed — docker-compose.yml (Postgres 17) + migrations 0000-0003 committed (3 task commits: b3d7db5, 6607a25, 940bd73). Baseline tables actors, sponsorships, content_types, schema_definitions, content, capabilities now defined; agentcms_app role exists with no GRANTs yet.
-**Next action:** Execute Plan 01-03 (migrations 0004-0006: audit_log partitioned, RLS scaffolds, grants/REVOKE).
+**Last action:** Plan 01-03 executed — migrations 0004 (audit_log partitioned), 0005 (RLS scaffold policies on content + audit_log), 0006 (grants matrix with audit_log REVOKE UPDATE/DELETE/TRUNCATE + ALTER DEFAULT PRIVILEGES) committed (3 task commits: ba19ab2, 8713470, 795b853). All 7 baseline tables defined; RLS enabled+forced; agentcms_app grant matrix locked.
+**Next action:** Execute Plan 01-04 (Go skeleton: sqlc, pgx pool, env loader, Tailwind/DaisyUI, hello templ, Echo bootstrap).
 
 **Files of record:**
 - `.planning/PROJECT.md`
