@@ -1,0 +1,21 @@
+package pages
+
+import "github.com/radulin4a/agentcms/internal/web/layouts"
+
+// Hello is the Phase 1 verification page. It exercises templ -> Tailwind ->
+// DaisyUI -> Echo end-to-end. Per UI-SPEC the page uses exactly one accent
+// (btn-primary on the CTA) and the locked typography scale.
+templ Hello() {
+	@layouts.Base("agentcms — hello") {
+		<main class="card bg-base-100 shadow-md max-w-md w-full">
+			<div class="card-body gap-4">
+				<h1 class="text-3xl font-semibold leading-tight">agentcms is up.</h1>
+				<p class="text-base font-normal leading-normal">
+					Phase 1 foundation: templ rendered this page, Tailwind compiled the styles,
+					DaisyUI supplied the components, and Echo served it. The pipeline works.
+				</p>
+				<a href="/healthz" class="btn btn-primary">Check health</a>
+			</div>
+		</main>
+	}
+}

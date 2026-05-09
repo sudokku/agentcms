@@ -2,7 +2,10 @@ module github.com/radulin4a/agentcms
 
 go 1.26.1
 
-require github.com/jackc/pgx/v5 v5.9.2
+require (
+	github.com/a-h/templ v0.3.960
+	github.com/jackc/pgx/v5 v5.9.2
+)
 
 require (
 	github.com/jackc/pgpassfile v1.0.0 // indirect
