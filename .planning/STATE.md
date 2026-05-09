@@ -1,6 +1,6 @@
 # Project State: agentcms
 
-**Last updated:** 2026-05-09 (post Plan 01-04)
+**Last updated:** 2026-05-09 (post Plan 01-05 — Phase 1 complete)
 
 ## Project Reference
 
@@ -16,15 +16,15 @@
 
 ## Current Position
 
-**Phase:** 1 — Foundation (in progress)
-**Plan:** 01-05 (next) — Validation harness (unit tests, integration test, smoke scripts)
-**Status:** Plan 01-04 complete; Go skeleton landed (sqlc.yaml + dbgen, pgx pool with documented Phase-3 SET LOCAL pattern, env loader, Tailwind/DaisyUI hello page, Echo bootstrap with /healthz). `go build ./cmd/agentcms` produces a working binary; golangci-lint passes; templ + sqlc regenerate cleanly.
-**Progress:** 0/8 phases complete (4/5 plans complete in Phase 1)
+**Phase:** 2 — Schema Engine & Generators (next)
+**Plan:** 02-01 (next) — TBD
+**Status:** Phase 1 complete. Plan 01-05 landed the validation harness: 3 unit tests (env coverage, .mcp.json shape, pool defaults), 1 grep enforcement test (DB-04 sqlc-only), 1 build-tagged integration test (DB-01..DB-03 + audit_log REVOKE), 4 smoke scripts (db, migrate, healthz, dev). All Phase 1 requirements (INFRA-01..06, DB-01..05) now have verifying artifacts. `go test ./...` and `golangci-lint run` both clean.
+**Progress:** 1/8 phases complete
 
 ```
-[--------] 0/8 phases
+[X-------] 1/8 phases
  1 2 3 4 5 6 7 8
- □ □ □ □ □ □ □ □
+ ■ □ □ □ □ □ □ □
 ```
 
 ## Performance Metrics
@@ -34,10 +34,11 @@
 | v1 requirements | 47 |
 | Mapped to phases | 47 (100%) |
 | Phases | 8 |
-| Phases complete | 0 |
-| Plans complete | 4 |
+| Phases complete | 1 |
+| Plans complete | 5 |
 | Plan 01-03 duration | 88s (3 tasks, 6 files) |
 | Plan 01-04 duration | 1500s (4 tasks, 19 files) |
+| Plan 01-05 duration | 193s (3 tasks, 9 files) |
 
 ## Accumulated Context
 
@@ -60,6 +61,9 @@
 - **Hello page locked (Plan 01-04):** `internal/web/layouts/base.templ` + `internal/web/pages/hello.templ`; UI-SPEC copy + single accent (`btn btn-primary` on /healthz CTA); base.templ ships the `<body>` tag templ proxy needs
 - **Tailwind 4 CSS-first (Plan 01-04):** `internal/web/styles/input.css` is two lines (`@import "tailwindcss"; @plugin "daisyui";`); built one-shot via `tailwindcss-extra` (DaisyUI bundled — Pitfall 2)
 - **echo/v4 v4.15.2 only (Plan 01-04):** no `echo/v5` or `labstack/echox` anywhere in go.mod/go.sum/source (Pitfall 5)
+- **DB-04 grep allow-list locked (Plan 01-05):** exactly `^internal/db/pool.go:` — Phase 3+ MUST add new DB access via sqlc, never by extending pool.go. Regex covers Exec|Query|QueryRow|SendBatch|CopyFrom (pgx/v5.9 surface)
+- **Integration test gating (Plan 01-05):** `tests/migrations_test.go` uses build tag `integration`; runs only via `go test -tags integration ./tests/...` and only when DATABASE_URL_SUPERUSER + DATABASE_URL are set (T-1-25 destructive-action mitigation)
+- **Taskfile test target chain locked (Plan 01-05):** unit -> integration -> smoke-db -> smoke-migrate -> smoke-healthz; smoke-dev is in `task test:dev` (manual mode)
 - **Stack:** Go + Echo + templ + HTMX + Alpine.js + Tailwind/DaisyUI + Postgres + pgx + sqlc + golang-migrate + River + MCP Go SDK (per PROJECT.md §7)
 - **MCP transport (v0.1):** stdio only; HTTP transport deferred to v0.2 (per PROJECT.md §11)
 - **Schema definition format:** to be resolved during Phase 2 (PROJECT.md §11 open question — JSON Schema with extensions vs. Go-typed DSL)
@@ -77,7 +81,7 @@
 - Secrets only via environment variables; never log secrets, API keys, or prompts
 
 ### Open Todos
-- Plan 01-05: Validation harness (unit, integration, smoke scripts)
+- Phase 2 plan-set (schema engine + generators) — to be planned via `/gsd-plan-phase 2`
 
 ### Blockers
 - (none)
@@ -91,8 +95,8 @@
 
 ## Session Continuity
 
-**Last action:** Plan 01-04 executed — Go skeleton: sqlc.yaml + dbgen package, pgx pool wrapper with Phase-3 SET LOCAL doc comment, stdlib env loader, Tailwind 4 + DaisyUI 5 hello page, Echo bootstrap with `/` (DaisyUI page) and `/healthz` (pool.Ping with 2s deadline). 4 task commits: a981ee0, b251abf, 8bf0722, 5064d61. `go build ./cmd/agentcms` passes; golangci-lint passes (0 issues); templ + sqlc regenerate cleanly.
-**Next action:** Execute Plan 01-05 (validation harness: env-coverage test, mcp_json shape test, pool config test, grep-sqlc-only test, integration migration test, smoke scripts for dev/db/migrate).
+**Last action:** Plan 01-05 executed — validation harness: 3 unit tests (env coverage, .mcp.json shape, pool defaults), 1 grep enforcement test for DB-04, 1 build-tagged integration test for DB-01..DB-03 + audit_log REVOKE, 4 smoke scripts (db/migrate/healthz/dev), Taskfile test target rewired to chain unit -> integration -> smoke. 4 commits: 168b85a, 8e8c7d5, 205adad, 7daf7de. `go test ./...` passes; `golangci-lint run` 0 issues; `go vet -tags integration ./tests/...` clean.
+**Next action:** Begin Phase 2 — Schema Engine & Generators (run `/gsd-plan-phase 2`).
 
 **Files of record:**
 - `.planning/PROJECT.md`

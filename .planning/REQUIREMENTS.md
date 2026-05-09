@@ -9,7 +9,7 @@
 
 ### Infrastructure (INFRA)
 
-- [ ] **INFRA-01**: Single-binary `agentcms` builds and runs locally with `task dev` (Echo + templ + tailwind hot-reload)
+- [x] **INFRA-01**: Single-binary `agentcms` builds and runs locally with `task dev` (Echo + templ + tailwind hot-reload)
 - [x] **INFRA-02**: Postgres runs locally via `docker-compose up` with persistent volume
 - [x] **INFRA-03**: All secrets and DB credentials sourced from environment variables; `.env.example` documents the full set
 - [x] **INFRA-04**: golang-migrate baseline applied; `task migrate up` and `task migrate down` work
@@ -19,10 +19,10 @@
 ### Database & Data Access (DB)
 
 - [x] **DB-01**: Postgres tables created via migrations: `actors`, `content_types`, `content`, `schema_definitions`, `capabilities`, `sponsorships`, `audit_log`
-- [ ] **DB-02**: `audit_log` is partitioned by month and append-only (no UPDATE/DELETE grants from app role)
-- [ ] **DB-03**: Row-level security policies enforce capability checks at the DB layer for `content` and `audit_log`
-- [ ] **DB-04**: All DB access in handlers goes through generated sqlc functions (no ad-hoc `db.Exec`/`db.Query`)
-- [ ] **DB-05**: Connection pool (`pgx`) is configured with sane defaults (max conns, statement timeout)
+- [x] **DB-02**: `audit_log` is partitioned by month and append-only (no UPDATE/DELETE grants from app role)
+- [x] **DB-03**: Row-level security policies enforce capability checks at the DB layer for `content` and `audit_log`
+- [x] **DB-04**: All DB access in handlers goes through generated sqlc functions (no ad-hoc `db.Exec`/`db.Query`)
+- [x] **DB-05**: Connection pool (`pgx`) is configured with sane defaults (max conns, statement timeout)
 
 ### Schema-Driven Generators (SCHEMA)
 
@@ -147,17 +147,17 @@ Explicitly excluded from v0.1. (Per PROJECT.md §9 "Explicitly out of scope" and
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| INFRA-01 | Phase 1 | Pending |
+| INFRA-01 | Phase 1 | Complete |
 | INFRA-02 | Phase 1 | Complete |
-| INFRA-03 | Phase 1 | Pending |
+| INFRA-03 | Phase 1 | Complete |
 | INFRA-04 | Phase 1 | Complete |
-| INFRA-05 | Phase 1 | Pending |
-| INFRA-06 | Phase 1 | Pending |
+| INFRA-05 | Phase 1 | Complete |
+| INFRA-06 | Phase 1 | Complete |
 | DB-01 | Phase 1 | Complete |
-| DB-02 | Phase 1 | Pending |
-| DB-03 | Phase 1 | Pending |
-| DB-04 | Phase 1 | Pending |
-| DB-05 | Phase 1 | Pending |
+| DB-02 | Phase 1 | Complete |
+| DB-03 | Phase 1 | Complete |
+| DB-04 | Phase 1 | Complete |
+| DB-05 | Phase 1 | Complete |
 | SCHEMA-01 | Phase 2 | Pending |
 | SCHEMA-02 | Phase 2 | Pending |
 | SCHEMA-03 | Phase 2 | Pending |

@@ -10,7 +10,7 @@
 
 ## Phases
 
-- [ ] **Phase 1: Foundation** - Project skeleton, Postgres, migrations, sqlc, dev loop
+- [x] **Phase 1: Foundation** - Project skeleton, Postgres, migrations, sqlc, dev loop
 - [ ] **Phase 2: Schema Engine & Generators** - Schema-as-source-of-truth pipeline (DB, sqlc, REST, JSON-LD, markdown, MCP tools, llms.txt)
 - [ ] **Phase 3: Actors, Auth & Capabilities** - Bootstrap admin, agent registration, API keys, RLS-backed capability checks
 - [ ] **Phase 4: Audit Log** - Append-only audit trail with prompt-hash redaction wired into every state change
@@ -39,7 +39,7 @@
   - [x] 01-02-PLAN.md — docker-compose Postgres 17 + migrations 0000-0003 (app role + 6 baseline tables) [Wave 1]
   - [x] 01-03-PLAN.md — Migrations 0004-0006 (audit_log partitioned, RLS scaffold, grants/REVOKE) [Wave 2]
   - [x] 01-04-PLAN.md — Go skeleton: sqlc, pgx pool, env loader, Tailwind/DaisyUI, hello templ, Echo bootstrap [Wave 3]
-  - [ ] 01-05-PLAN.md — Validation harness: unit tests, integration test, smoke scripts [Wave 4]
+  - [x] 01-05-PLAN.md — Validation harness: unit tests, integration test, smoke scripts [Wave 4]
 
 ### Phase 2: Schema Engine & Generators
 **Goal**: Defining a content type as a single schema document produces a transactionally-consistent set of generated artifacts (DB migration, sqlc queries, REST endpoints, JSON-LD template, markdown renderer, MCP tool defs, llms.txt entry).
